@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Charley & Fredrik — Year One</title>
+  <meta name="description" content="Charley & Fredrik — Year One Anniversary Invitation" />
+  <style>
+    :root {
+      --bg: #000;
+      --fg: #fff;
+      --muted: #cfcfcf;
+      --accent: #e0e0e0;
+    }
+    html, body {
+      height: 100%;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      line-height: 1.5;
+      letter-spacing: 0.02em;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 20px 96px;
+      display: grid;
+      grid-template-rows: auto auto auto auto auto;
+      gap: 28px;
+    }
+
+    /* Typography */
+    h1, h2, p, a { margin: 0; }
+    a { color: var(--fg); text-decoration-thickness: .08em; }
+    a:hover, a:focus { text-decoration: underline; outline: none; }
+
+    .headline {
+      text-align: center;
+      font-size: clamp(28px, 4.5vw, 56px);
+      font-weight: 700;
+      letter-spacing: .04em;
+      line-height: 1.15;
+    }
+    .sub {
+      text-align: center;
+      font-size: clamp(16px, 2.2vw, 22px);
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .row-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+      font-size: clamp(16px, 2vw, 22px);
+    }
+    .cell {
+      display: flex;
+      width: 100%;
+    }
+    .cell.left { justify-content: flex-start; }
+    .cell.right { justify-content: flex-end; text-align: right; }
+
+    .centerline {
+      text-align: center;
+      font-size: clamp(16px, 2vw, 22px);
+    }
+
+    .note {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Music controls */
+    .player-bar {
+      position: sticky;
+      top: 0; /* keeps button accessible on scroll */
+      display: flex;
+      justify-content: center;
+      margin-top: 14px;
+      z-index: 5;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--accent);
+      color: var(--fg);
+      background: transparent;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+    /* Divider for FAQ area */
+    hr { border: none; border-top: 1px solid #222; margin: 16px auto; width: min(680px, 90%); }
+
+    details { width: min(700px, 95%); margin: 0 auto; }
+    summary { cursor: pointer; }
+
+    /* Small helper badge under the headline to reflect the (02) functionality */
+    .endtime {
+      margin: 8px auto 0;
+      display: inline-block;
+      padding: 6px 10px;
+      border: 1px solid #222;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 640px) {
+      .row-two { grid-template-columns: 1fr; }
+      .cell.right { justify-content: flex-start; text-align: left; }
+    }
+
+    /* Hide the video visually but keep it playable for autoplay policies */
+    .yt-shell {
+      position: fixed; /* keep out of layout */
+      width: 320px; height: 180px; /* small footprint */
+      bottom: -400px; left: -400px; /* offscreen to avoid layout jumps */
+      opacity: 0.0001; /* not display:none so autoplay can work */
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- First section: center column, top of page -->
+    <header>
+      <h1 class="headline">CHARLEY &amp; FREDRIK – YEAR ONE ANNIVERSARY</h1>
+      <p class="sub">8/11 2025 · 17.00 till sent</p>
+      <span class="endtime" aria-label="Ends around 02:00">~ ends around 02:00</span>
+
+      <!-- Music control bar (below the text) -->
+      <div class="player-bar" aria-label="Music controls">
+        <button id="musicToggle" class="btn" type="button">▶︎ Play music</button>
+      </div>
+    </header>
+
+    <!-- Second section: two columns on the second line of the page -->
+    <section class="row-two" aria-label="Quick info">
+      <div class="cell left"><p><strong>DRESS CODE:</strong>&nbsp;SMOKING</p></div>
+      <div class="cell right"><p><strong>LOCATION:</strong>&nbsp;59° 20′ 9.55″ N, 18° 3′ 5.80″ E</p></div>
+    </section>
+
+    <!-- Third section: center column, third line of page -->
+    <section class="centerline" aria-label="RSVP">
+      <p><strong>RSVP 24/10</strong> to <a href="mailto:hazen.charley@gmail.com">hazen.charley@gmail.com</a></p>
+      <p class="note">Please let us know about any allergies.</p>
+    </section>
+
+    <!-- Fourth section: center column, fourth line of page -->
+    <section class="centerline" aria-label="Toastmaster">
+      <p><strong>SOMETHING NICE TO SAY?</strong> Let toastmaster <a href="mailto:vidar.lindgren@gmail.com">vidar.lindgren@gmail.com</a> know</p>
+    </section>
+
+    <!-- Fifth section: center column, fifth line of page -->
+    <section class="centerline" aria-label="FAQ">
+      <h2 style="font-size: clamp(18px, 2.6vw, 28px); font-weight:700;">FAQ</h2>
+      <hr>
+      <details>
+        <summary>Where exactly is the venue?</summary>
+        <p style="margin-top:8px;color:var(--muted);">Coordinates are provided above. The precise address will be shared in the calendar invite / follow-up message.</p>
+      </details>
+      <details>
+        <summary>Can I bring a plus one?</summary>
+        <p style="margin-top:8px;color:var(--muted);">Please email the hosts if you'd like to request an additional guest.</p>
+      </details>
+      <details>
+        <summary>What about gifts?</summary>
+        <p style="margin-top:8px;color:var(--muted);">Your presence is the present. No gifts necessary.</p>
+      </details>
+    </section>
+  </main>
+
+  <!-- Hidden YouTube iframe for music autoplay (muted by default due to browser policy) -->
+  <div class="yt-shell" aria-hidden="true">
+    <div id="player"></div>
+  </div>
+
+  <script>
+    // Load the YouTube IFrame API asynchronously
+    const ytScript = document.createElement('script');
+    ytScript.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(ytScript);
+
+    let ytPlayer;
+    let userHasInteracted = false;
+
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player('player', {
+        height: '180',
+        width: '320',
+        videoId: 'nd6HtghfzSg', // Provided video
+        playerVars: {
+          autoplay: 1,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          modestbranding: 1,
+          rel: 0,
+          playsinline: 1,
+          mute: 1,        // Start muted to satisfy autoplay policies
+          loop: 1,
+          playlist: 'nd6HtghfzSg'
+        },
+        events: {
+          onReady: (e) => {
+            try { e.target.playVideo(); } catch(_) {}
+          }
+        }
+      });
+    }
+    window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
+
+    // Simple control below the text
+    const toggleBtn = document.getElementById('musicToggle');
+    function setBtn(label){ toggleBtn.textContent = label; }
+
+    toggleBtn.addEventListener('click', () => {
+      userHasInteracted = true;
+      if (!ytPlayer) return;
+      const state = ytPlayer.isMuted();
+      if (state) {
+        ytPlayer.unMute();
+        try { ytPlayer.playVideo(); } catch(_) {}
+        setBtn('⏸︎ Pause music');
+      } else {
+        const playerState = ytPlayer.getPlayerState();
+        if (playerState === YT.PlayerState.PLAYING) {
+          ytPlayer.pauseVideo();
+          setBtn('▶︎ Play music');
+        } else {
+          ytPlayer.playVideo();
+          setBtn('⏸︎ Pause music');
+        }
+      }
+    });
+
+    // If user never interacts, keep it playing silently in the background
+    document.addEventListener('visibilitychange', () => {
+      if (!ytPlayer) return;
+      if (document.visibilityState === 'visible' && !userHasInteracted) {
+        try { ytPlayer.playVideo(); } catch(_) {}
+      }
+    });
+  </script>
+</body>
+</html>
